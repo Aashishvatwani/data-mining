@@ -68,6 +68,34 @@ function App() {
     });
   };
 
+  const pipelineSteps = [
+    {
+      title: 'Ingest + Normalize Logs',
+      detail: 'Load raw logs, validate schema, coerce types, and output logs.csv.',
+      artifacts: ['backend/datasets/logs.csv']
+    },
+    {
+      title: 'Feature Engineering',
+      detail: 'Derive late-night behavior and unusual PC usage plus core signals.',
+      artifacts: ['late_night', 'usb_inserted', 'failed_login_count', 'download_size', 'unusual_pc']
+    },
+    {
+      title: 'Supervised Training',
+      detail: 'Train Decision Tree and compare accuracy with other algorithms.',
+      artifacts: ['decision_tree.pkl', 'evaluation_report.txt', 'decision_tree.png']
+    },
+    {
+      title: 'Unsupervised Detection',
+      detail: 'Isolation Forest flags rare behaviors and generates alerts.',
+      artifacts: ['isolation_forest.pkl', 'anomaly_distribution.png', 'recent_alerts.json']
+    },
+    {
+      title: 'Deploy + Visualize',
+      detail: 'Serve models with FastAPI and render charts in the React dashboard.',
+      artifacts: ['/predict', '/info', '/preprocess', '/static/*']
+    }
+  ];
+
   const resultClass = predictionResult?.is_threat ? 'result danger' : 'result safe';
 
   return (
@@ -162,6 +190,29 @@ function App() {
                 ))}
               </ul>
               <div className="panel-note">Signals are generated from access logs and user context.</div>
+            </div>
+          </div>
+
+          <div className="panel pipeline">
+            <div className="panel-head">
+              <h3>Pipeline Steps</h3>
+              <span className="panel-tag">Workflow</span>
+            </div>
+            <div className="pipeline-steps">
+              {pipelineSteps.map((step, idx) => (
+                <div className="pipeline-step" key={step.title}>
+                  <div className="step-index">0{idx + 1}</div>
+                  <div className="step-body">
+                    <h4>{step.title}</h4>
+                    <p>{step.detail}</p>
+                    <div className="step-tags">
+                      {step.artifacts.map((item) => (
+                        <span key={item} className="step-tag">{item}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
