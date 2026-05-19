@@ -1,0 +1,19 @@
+--- DECISION TREE EVALUATION ---
+Accuracy Score: 0.683
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.95      0.70      0.81      1894
+           1       0.05      0.29      0.09       106
+
+    accuracy                           0.68      2000
+   macro avg       0.50      0.50      0.45      2000
+weighted avg       0.90      0.68      0.77      2000
+
+
+--- ALGORITHM COMPARISON (Accuracy) ---
+LogisticRegression: 0.9470
+GradientBoosting: 0.9460
+RandomForest: 0.8880
+DecisionTree: 0.6830

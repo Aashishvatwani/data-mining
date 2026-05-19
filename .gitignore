@@ -27,8 +27,5 @@ Thumbs.db
 .vscode/
 
 # Local data artifacts
-backend/datasets/*.csv
-backend/models/*.png
-backend/models/*.txt
-backend/models/*.pkl
-backend/alerts/*.json
+backend/datasets/email.csv
+backend/datasets/psychometric.csv
