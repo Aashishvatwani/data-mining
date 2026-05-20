@@ -7,6 +7,7 @@ import joblib
 import json
 import os
 from backend.preprocessing.log_analysis import analyze_logs
+from backend.preprocessing.raw_to_csv import raw_to_csv
 
 app = FastAPI(title="Cyber Threat System API")
 
@@ -78,6 +79,18 @@ def preprocess_logs():
     if not os.path.exists(logs_file):
         return {"error": "logs.csv not found in backend/datasets"}
     return analyze_logs(logs_file)
+
+@app.post("/preprocess/raw-to-csv")
+def preprocess_raw_to_csv():
+    raw_file = os.path.join(DATASETS_DIR, "raw.log")
+    csv_file = os.path.join(DATASETS_DIR, "logs.csv")
+    if not os.path.exists(raw_file):
+        return {
+            "error": "raw.log not found in backend/datasets",
+            "example": "Use backend/datasets/example_raw.log as a template."
+        }
+    rows = raw_to_csv(raw_file, csv_file)
+    return {"rows_converted": rows, "output": "backend/datasets/logs.csv"}
 
 @app.post("/predict", response_model=PredictionResponse)
 def predict(data: PredictionRequest):

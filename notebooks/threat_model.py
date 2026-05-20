@@ -10,6 +10,9 @@ from sklearn.ensemble import IsolationForest
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
 def main():
+    # MODULE 1: Data Ingestion + Inspection
+    # Purpose: Load the dataset, validate its structure, and capture a sample for the UI.
+    # Functions used: pd.read_csv (load), df.head/df.info (inspect), df.sample/to_csv (sample export)
     # STAGE 6 - LOAD DATA
     # Ensure you have your dataset in the correct path. Replace "datasets/logs.csv" with your actual file.
     try:
@@ -29,6 +32,10 @@ def main():
     print(df.columns)
     print(df.info())
     
+    # MODULE 2: Feature Engineering
+    # Purpose: Derive behavior signals (late-night activity, unusual PC) used by models.
+    # Functions used: pd.to_datetime (parse), dt.hour (hour extraction), groupby/mode (most common PC),
+    #                df.apply (row-wise unusual_pc), list selection for feature matrix.
     # STAGE 8 - FEATURE ENGINEERING
     # Save a sample of the dataset used
     import os
@@ -50,6 +57,12 @@ def main():
     print("Features extracted: 'hour', 'late_night', 'unusual_pc'")
     print(df[['login_time', 'late_night', 'failed_login_count', 'download_size', 'unusual_pc']].head())
     
+    # MODULE 3: Supervised Learning + Evaluation
+    # Purpose: Train a Decision Tree, compare algorithms, and export metrics + charts.
+    # Functions used: train_test_split (holdout), DecisionTreeClassifier.fit/predict,
+    #                accuracy_score/classification_report (evaluation),
+    #                confusion_matrix + seaborn heatmap (visualization),
+    #                plot_tree (model diagram), joblib.dump (model persistence).
     # STAGE 9 & 10 - BUILD FIRST MODEL & EVALUATE
     print("\n--- STAGE 9 & 10: DECISION TREE ---")
     X = df[['late_night', 'usb_inserted', 'failed_login_count', 'download_size', 'unusual_pc']]
@@ -129,6 +142,10 @@ def main():
     plt.savefig(os.path.join(models_dir, "decision_tree.png"))
     plt.close()
     
+    # MODULE 4: Unsupervised Detection + Alerts
+    # Purpose: Detect anomalies with Isolation Forest and generate alert artifacts.
+    # Functions used: IsolationForest.fit_predict (anomaly labels), countplot (distribution),
+    #                json.dump (alerts export).
     # STAGE 11 - ANOMALY DETECTION
     print("\n--- STAGE 11: ISOLATION FOREST ---")
     iso = IsolationForest(contamination=0.05, random_state=42)
